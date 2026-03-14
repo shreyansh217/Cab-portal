@@ -1,0 +1,140 @@
+body {
+    background-color: #f4f4f4;
+    font-family: Arial, sans-serif;
+    color: #333;
+    padding: 20px;
+}
+
+.bg-m {
+    display: none;
+}
+
+.cnt {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 20px;
+    border: 1px solid #ccc;
+    box-shadow: 2px 2px 5px #aaa;
+}
+
+.hdr {
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.hdr h1 {
+    font-size: 24px;
+    color: #000;
+}
+
+nav a {
+    color: blue;
+    text-decoration: underline;
+    margin-right: 15px;
+}
+
+nav a.act {
+    font-weight: bold;
+    color: darkblue;
+}
+
+.grid {
+    display: block;
+}
+
+.crd {
+    border: 1px solid #999;
+    padding: 15px;
+    margin-bottom: 20px;
+    background-color: #fafafa;
+}
+
+.crd h2 {
+    margin-top: 0;
+    font-size: 18px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+.fg,
+.fr {
+    margin-bottom: 10px;
+}
+
+.ig {
+    margin-bottom: 10px;
+}
+
+input,
+select {
+    margin-bottom: 10px;
+    padding: 5px;
+    width: 200px;
+    display: block;
+    border: 1px solid #777;
+    background-color: #fff;
+    color: #000;
+}
+
+button {
+    padding: 5px 15px;
+    background-color: #eee;
+    border: 1px solid #666;
+    cursor: pointer;
+    color: #000;
+}
+
+button:hover {
+    background-color: #ddd;
+}
+
+.mtb {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.mtb th,
+.mtb td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+.bdg {
+    font-weight: bold;
+}
+
+.divr {
+    margin: 15px 0;
+    border: none;
+    border-top: 1px solid #ccc;
+}
+
+.sb {
+    background-color: #ffe;
+    border: 1px solid #cc9;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.fm {
+    margin-bottom: 20px;
+}
+
+.fl {
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid red;
+    background-color: #fee;
+    color: red;
+}
+
+.success {
+    border-color: green;
+    background-color: #efe;
+    color: green;
+}

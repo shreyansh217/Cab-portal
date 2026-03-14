@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-m"></div>
+    <div class="cnt">
+        
+        <header class="hdr">
+            <h1>Analytics</h1>
+            <nav>
+                <a href="{{ url_for('index') }}">Dashboard</a>
+                <a href="{{ url_for('analytics') }}" class="act">Analytics</a>
+            </nav>
+        </header>
+
+        <div class="grid">
+            
+            <div class="crd s2">
+                <h2>Idle Time</h2>
+                <form action="{{ url_for('analytics') }}" method="GET" class="fr">
+                    <div class="ig">
+                        <label>Cab</label>
+                        <select name="cab_id" required>
+                            <option value="" disabled {% if not selected_cab %}selected{% endif %}>-- Cab --</option>
+                            {% for cab in cabs %}
+                                <option value="{{ cab.id }}" {% if selected_cab == cab.id %}selected{% endif %}>{{ cab.id }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="bp">Calc</button>
+                </form>
+
+                {% if selected_cab %}
+                <div class="sb mt3">
+                    Cab <strong>{{ selected_cab }}</strong> idle: 
+                    <span class="ht">{{ idle_time_minutes }} min</span>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="crd s2">
+                <h2>Demand Cities</h2>
+                <div class="sb">Max: {{ max_demand }}</div>
+                
+                <table class="mtb">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Demand</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for city_id in high_demand_cities %}
+                            {% for c in cities if c.id == city_id %}
+                            <tr>
+                                <td>{{ c.id }}</td>
+                                <td>{{ c.name }}</td>
+                                <td><span class="bdg on_trip">{{ max_demand }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                        <tr>
+                            <td colspan="3">None</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+        </div>
+    </div>
+</body>
+</html>
